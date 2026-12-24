@@ -1,0 +1,12 @@
+{
+  "name": "boxcast-reel",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource/figtree": "5.3.1",
+    "@fontsource/inter": "5.3.2",
+    "puppeteer-core": "25.19.0",
+    "three": "0.159.0"
+  }
+}

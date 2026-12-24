@@ -1,0 +1,7 @@
+[
+ {"caption": ["This *block*"], "does": "a block drops on the box", "hit": {"block": "block"}, "verb": "drop"},
+ {"caption": ["turns into", "a *ball*"], "does": "the block breaks into grains that build a ball", "hit": {"ball": "ball"}, "verb": "turns into"},
+ {"caption": ["and he *looks*", "points shrugs"], "does": "he hops and gestures", "hit": {"looks": "he", "points": "he", "shrugs": "he"}, "verb": "looks"},
+ {"caption": ["says *no* ducks"], "does": "shakes his head, ducks under a thrown word", "hit": {"no": "he", "ducks": "he"}, "verb": "says no"},
+ {"caption": ["then *strains*", "and falls"], "does": "lifts the ball, it falls behind the box", "hit": {"strains": "he", "falls": "ball"}, "verb": "strains"}
+]

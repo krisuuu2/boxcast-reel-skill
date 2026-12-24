@@ -1,0 +1,11 @@
+// moves: a test scene for the calls the quick-write example does not use (grains, the other gestures, another colour, another box). words.json is made up, there is no sound.
+import { load, at, END, stage, card, chip, Actor, Prop, crowd, morph, points, mesh, scene, THREE, run, WORLD, Y } from 'boxcast';
+await load('/scene'); const box = stage({ placeholder: 'Ask anything', tabs: ['Plan', 'Build'], active: 0, model: 'My model' }), on = box.on;
+const he = new Actor('he', { color: '#5aa9e6', on, x: -280, y: 0, z: -40 }), tb = at('block'), t0 = at('turns'), t1 = at('ball');
+const block = card('block', { w: 360, h: 240, d: 120, color: '#e9e6dd', on: WORLD, x: 150, y: Y(-200), z: -60, draw: x => { x.font = '700 64px Inter'; x.textAlign = 'center'; x.fillStyle = '#1c1b19'; x.fillText('block', 180, 142); } });
+block.hop(tb, { on, y: 120 }, { h: 0, mass: 1.2, kind: 'drop' }); block.gone = t0; block.into = 'grains'; morph(t0, t1, points.rect(150, Y(1150), 360, 240), points.ball(150, Y(800), 170), { colors: ['#e9e6dd', '#b9b6ad'] });
+const g = new THREE.Group(); scene.add(g); mesh(new THREE.SphereGeometry(170, 48, 32), new THREE.MeshPhysicalMaterial({ color: '#dcd9d0', roughness: .5 }), g); const ball = new Prop('ball', g, [340, 340], { on: WORLD, x: 150, y: Y(800) }); ball.from(t1, 'grains').shake(t1, .8, 'form');
+he.act('look', at('looks'), { side: 1, dur: .35 }); he.hop(at('looks'), { x: -300 }, { dur: .2, h: 60 }); he.strike(at('points'), 1, 'point'); he.act('point', at('points') + .1, { dur: .3 }); he.hop(at('shrugs'), {}, { dur: .16, h: 40, kind: 'dodge' }); he.act('shrug', at('shrugs') + .05, { dur: .35 });
+he.act('no', at('no') - .1, { dur: .5 }); he.shake(at('no'), .4, 'no'); he.act('duck', at('ducks') - .06, { dur: .4 }); he.shake(at('ducks'), .6, 'duck'); const word = chip('word', 'nope', { on: WORLD, x: 800, y: Y(1050), z: 40 }); word.toss(at('ducks') - .22, -4200, 700, { g: 1800, spin: .4 });
+he.hop(at('strains') - .06, { on: WORLD, x: 150, y: Y(1240) }, { dur: .3, h: 80 }); he.act('strain', at('strains') - .04, { dur: .7 }); he.strike(at('strains'), 1, 'lift'); ball.fall(at('falls'), { up: 600 }); he.act('freeze', at('falls') + .05, { dur: .5 });
+box.move(at('shrugs'), at('no'), 1330); const team = crowd(5, on, { color: '#5aa9e6' }); team.come(at('says')); team.wave(at('falls') + .2); run(box, END());

@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Boxcast</title>
+<link rel="stylesheet" href="/figtree/400.css"><link rel="stylesheet" href="/figtree/700.css"><link rel="stylesheet" href="/inter/400.css"><link rel="stylesheet" href="/inter/500.css"><link rel="stylesheet" href="/inter/600.css"><link rel="stylesheet" href="/inter/700.css">
+<style>html,body{margin:0;background:#222}canvas{display:block}#g{display:none}</style>
+<canvas id="c" width="1080" height="1920"></canvas><canvas id="g"></canvas>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/","boxcast":"/engine/play.js"}}</script>
+<script type="module">import('/scene/scene.js').catch(e => { window.failed = e.message + (/scene\.js[^:]*:(\d+)/.exec(e.stack || '')?.[1] ? ` (scene.js line ${/scene\.js[^:]*:(\d+)/.exec(e.stack)[1]})` : ''); });</script>
